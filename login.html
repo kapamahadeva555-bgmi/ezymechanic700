@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Login | EZYMECHANIC</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f3f6fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #102b55;
+    }
+
+    .login-card {
+      background: white;
+      width: 100%;
+      max-width: 440px;
+      padding: 38px;
+      border-radius: 16px;
+      box-shadow: 0 10px 35px #102b5515;
+    }
+
+    .brand {
+      text-align: center;
+      font-size: 27px;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    .brand span {
+      color: #f58220;
+    }
+
+    h1 {
+      font-size: 27px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #68758a;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 9px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #d8dfeb;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #f58220;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background: #f58220;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #df6e12;
+    }
+
+    .message {
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 25px;
+      line-height: 2;
+      color: #68758a;
+    }
+
+    .links a {
+      color: #f58220;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .notice {
+      background: #fff4e9;
+      padding: 12px;
+      border-radius: 8px;
+      color: #79502c;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-card">
+
+    <div class="brand">
+      EZY<span>MECHANIC</span>
+    </div>
+
+    <h1>Welcome Back!</h1>
+
+    <p class="subtitle">
+      Login to manage your vehicle service bookings.
+    </p>
+
+    <form id="customerLoginForm">
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your registered email"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Mobile Number</label>
+        <input
+          type="tel"
+          id="phone"
+          maxlength="10"
+          pattern="[0-9]{10}"
+          placeholder="Enter 10-digit mobile number"
+          required>
+      </div>
+
+      <button type="submit">Login</button>
+
+      <p class="message" id="message" role="alert"></p>
+
+    </form>
+
+    <div class="links">
+      New customer?
+      <a href="register.html">Create Account</a>
+
+      <br>
+
+      <a href="index.html">Back to Home</a>
+    </div>
+
+    <div class="notice">
+      Demo login: use the same email and mobile number saved during
+      customer registration in this browser. This is not secure
+      authentication.
+    </div>
+
+  </main>
+
+  <script>
+    const form = document.getElementById("customerLoginForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const email = document.getElementById("email")
+        .value.trim().toLowerCase();
+
+      const phone = document.getElementById("phone")
+        .value.trim();
+
+      const customers = JSON.parse(
+        localStorage.getItem("ezymechanicCustomers") || "[]"
+      );
+
+      const customer = customers.find(item =>
+        item.email &&
+        item.phone &&
+        item.email.toLowerCase() === email &&
+        item.phone === phone
+      );
+
+      if (!customer) {
+        message.style.color = "#dc2626";
+        message.textContent =
+          "Customer account not found. Please register first.";
+        return;
+      }
+
+      localStorage.setItem(
+        "ezymechanicActiveCustomer",
+        customer.id
+      );
+
+      window.location.href = "dashboard.html";
+    });
+  </script>
+
+</body>
+</html>

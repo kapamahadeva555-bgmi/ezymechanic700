@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore all vehicle repair, maintenance and roadside assistance services from EZYMECHANIC.">
+  <title>All Vehicle Services | EZYMECHANIC</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #102b55;
+    }
+
+    header {
+      background: #102b55;
+      padding: 15px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo img {
+      width: 155px;
+      max-height: 55px;
+      object-fit: contain;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 65px 20px 45px;
+      background: linear-gradient(135deg, #102b55, #19477f);
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 46px);
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      line-height: 1.7;
+      color: #e4ebf5;
+    }
+
+    .services-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 55px 20px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 30px 24px;
+      border-radius: 16px;
+      border: 1px solid #e5eaf1;
+      box-shadow: 0 5px 20px #102b550c;
+      text-decoration: none;
+      color: #102b55;
+      transition: 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      min-height: 230px;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 12px 28px #102b5520;
+      border-color: #f58220;
+    }
+
+    .service-icon {
+      font-size: 42px;
+      margin-bottom: 18px;
+    }
+
+    .service-card h2 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: #68758a;
+      line-height: 1.6;
+      font-size: 14px;
+      flex-grow: 1;
+    }
+
+    .service-card span:last-child {
+      display: inline-block;
+      margin-top: 18px;
+      color: #f58220;
+      font-weight: bold;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 55px 20px;
+      background: #fff;
+    }
+
+    .cta h2 {
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: #68758a;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #f58220;
+      color: white;
+      text-decoration: none;
+      padding: 14px 25px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #102b55;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 850px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 550px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="../index.html" class="logo">
+      <img src="../images/logo.webp" alt="EZYMECHANIC Logo">
+    </a>
+
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="index.html">Services</a>
+      <a href="../booking.html">Book Now</a>
+      <a href="../dashboard.html">Dashboard</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Explore Our Services</h1>
+    <p>
+      From emergency roadside assistance to regular vehicle maintenance,
+      EZYMECHANIC helps you find the right vehicle service.
+    </p>
+  </section>
+
+  <main class="services-container">
+
+    <div class="services-grid">
+
+      <a href="mechanic.html" class="service-card">
+        <span class="service-icon">🔧</span>
+        <h2>Find a Mechanic</h2>
+        <p>Request a mechanic for vehicle repairs, inspections and maintenance.</p>
+        <span>Explore Service →</span>
+      </a>
+
+      <a href="puncture.html" class="service-card">
+        <span class="service-icon">🛞</span>
+        <h2>Puncture Repair</h2>
+        <p>Get assistance for flat tyres and puncture-related problems.</p>
+        <span>Explore Service →</span>
+      </a>
+
+      <a href="breakdown.html" class="service-card">
+        <span class="service-icon">🚨</span>
+        <h2>Breakdown Assistance</h2>
+        <p>Request roadside support when your vehicle stops unexpectedly.</p>
+        <span>Explore Service →</span>
+      </a>
+
+      <a href="fuel.html" class="service-card">
+        <span class="service-icon">⛽</span>
+        <h2>Fuel Assistance</h2>
+        <p>Request help when your vehicle runs out of fuel.</p>
+        <span>Explore Service →</span>
+      </a>
+
+      <a href="washing.html" class="service-card">
+        <span class="service-icon">🧽</span>
+        <h2>Vehicle Washing</h2>
+        <p>Explore vehicle cleaning and washing assistance.</p>
+        <span>Explore Service →</span>
+      </a>
+
+      <a href="car-wash.html" class="service-card">
+        <span class="service-icon">🚘</span>
+        <h2>Doorstep Car Wash</h2>
+        <p>Book convenient car cleaning at your preferred location.</p>
+        <span>Explore Service →</span>
+      </a>
+
+      <a href="spare-parts.html" class="service-card">
+        <span class="service-icon">⚙️</span>
+        <h2>Spare Parts</h2>
+        <p>Request assistance with vehicle spare parts and accessories.</p>
+        <span>Explore Service →</span>
+      </a>
+
+      <a href="ai-diagnosis.html" class="service-card">
+        <span class="service-icon">🤖</span>
+        <h2>AI Vehicle Diagnosis</h2>
+        <p>Explore possible vehicle issues through guided symptom assistance.</p>
+        <span>Explore Service →</span>
+      </a>
+
+      <a href="doorstep.html" class="service-card">
+        <span class="service-icon">🏠</span>
+        <h2>Doorstep Service</h2>
+        <p>Request vehicle maintenance and repair assistance at your location.</p>
+        <span>Explore Service →</span>
+      </a>
+
+    </div>
+
+  </main>
+
+  <section class="cta">
+    <h2>Need Vehicle Assistance?</h2>
+    <p>Choose a service and submit your booking request.</p>
+    <a href="../booking.html" class="btn">Book a Service</a>
+  </section>
+
+  <footer>
+    <p>© 2026 EZYMECHANIC. All rights reserved.</p>
+    <p>Your Vehicle. Our Responsibility.</p>
+  </footer>
+
+</body>
+</html>

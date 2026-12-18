@@ -1,0 +1,62 @@
+
+/* Service icon */
+.service-icon {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+/* Service heading highlight */
+.service-hero-content h1 span {
+  display: block;
+  color: #f58220;
+  font-size: 22px;
+  margin-top: 12px;
+}
+
+/* Feature cards */
+.service-feature {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 14px;
+  border: 1px solid #e8edf4;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-feature:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #102b5515;
+}
+
+.feature-icon {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.service-feature h3 {
+  color: #102b55;
+  margin-bottom: 10px;
+}
+
+.service-feature p {
+  color: #68758a;
+  line-height: 1.7;
+}
+
+/* Responsive service grid */
+.service-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+@media (max-width: 768px) {
+  .service-feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .service-feature-grid {
+    grid-template-columns: 1fr;
+  }
+}

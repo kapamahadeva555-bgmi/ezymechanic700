@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Service | EZYMECHANIC</title>
+  <link rel="stylesheet" href="booking.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">EZY<span>MECHANIC</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="services/index.html">Services</a>
+    </nav>
+  </header>
+
+  <main class="booking-container">
+    <section class="booking-heading">
+      <span class="tag">EZYMECHANIC SERVICE BOOKING</span>
+      <h1>Book Your Vehicle Service</h1>
+      <p>Reliable vehicle assistance, wherever you need it.</p>
+    </section>
+
+    <form id="bookingForm" class="booking-card">
+
+      <h2>Service Details</h2>
+
+      <div class="form-group">
+        <label for="service">Choose Your Service *</label>
+        <select id="service" name="service" required>
+          <option value="">Select a service</option>
+          <option>Find a Mechanic</option>
+          <option>Puncture Repair</option>
+          <option>Breakdown Assistance</option>
+          <option>Fuel Assistance</option>
+          <option>Vehicle Washing</option>
+          <option>Doorstep Car Wash</option>
+          <option>Spare Parts</option>
+          <option>AI Vehicle Diagnosis</option>
+          <option>Doorstep Service</option>
+        </select>
+      </div>
+
+      <h2>Vehicle Information</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="vehicleType">Vehicle Type *</label>
+          <select id="vehicleType" name="vehicleType" required>
+            <option value="">Select vehicle</option>
+            <option>Bike</option>
+            <option>Scooter</option>
+            <option>Car</option>
+            <option>Auto</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleNumber">Registration Number</label>
+          <input id="vehicleNumber" name="vehicleNumber"
+                 placeholder="e.g. AP07AB1234">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="problem">Describe Your Vehicle Problem</label>
+        <textarea id="problem" name="problem"
+                  placeholder="Explain the issue or service you need..."
+                  rows="4"></textarea>
+      </div>
+
+      <h2>Customer Information</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="customerName">Full Name *</label>
+          <input id="customerName" name="customerName"
+                 type="text" placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="mobile">Mobile Number *</label>
+          <input id="mobile" name="mobile" type="tel"
+                 inputmode="numeric" pattern="[6-9][0-9]{9}"
+                 maxlength="10" placeholder="10-digit mobile number"
+                 required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Service Address *</label>
+        <textarea id="address" name="address"
+                  placeholder="Enter your complete address"
+                  rows="3" required></textarea>
+      </div>
+
+      <button type="button" id="locationBtn" class="location-btn">
+        📍 Use My Current Location
+      </button>
+
+      <p id="locationStatus" class="location-status"></p>
+
+      <h2>Appointment Details</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="date">Preferred Date *</label>
+          <input type="date" id="date" name="date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="time">Preferred Time *</label>
+          <select id="time" name="time" required>
+            <option value="">Select time</option>
+            <option>08:00 AM</option>
+            <option>09:00 AM</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>01:00 PM</option>
+            <option>02:00 PM</option>
+            <option>03:00 PM</option>
+            <option>04:00 PM</option>
+            <option>05:00 PM</option>
+            <option>06:00 PM</option>
+            <option>07:00 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="terms">
+          <input type="checkbox" id="agreement" required>
+          I confirm that the information provided is correct.
+        </label>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        Confirm Booking →
+      </button>
+
+      <p class="demo-note">
+        Demo version: this form saves bookings in this browser only.
+        It does not contact a mechanic or confirm an actual appointment.
+      </p>
+
+    </form>
+
+    <section id="confirmation" class="confirmation" hidden>
+      <div class="success-icon">✓</div>
+      <h2>Booking Request Saved!</h2>
+      <p id="confirmationMessage"></p>
+      <button id="newBookingBtn" class="submit-btn">
+        Book Another Service
+      </button>
+      <a href="index.html" class="home-link">Back to Home</a>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 EZYMECHANIC. All rights reserved.
+  </footer>
+
+  <script src="booking.js"></script>
+</body>
+</html>
